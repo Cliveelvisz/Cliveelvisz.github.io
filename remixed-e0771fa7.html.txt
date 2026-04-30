@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elvis Maina — Wordsmith</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1410;
+    --cream: #f5f0e8;
+    --warm: #e8dcc8;
+    --accent: #b5451b;
+    --muted: #7a6f62;
+    --line: rgba(26,20,16,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 38ch;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+    width: fit-content;
+  }
+
+  .hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    background: var(--warm);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--ink);
+    max-width: 30ch;
+    text-align: center;
+    line-height: 1.7;
+    padding: 3rem;
+    opacity: 0.7;
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+
+  .hero-deco {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 7rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 0.4rem;
+  }
+
+  .about-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-body p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 60ch;
+    margin-bottom: 1rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .tag {
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--line);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── STORIES ── */
+  .stories {
+    padding: 5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .stories-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+  }
+
+  .stories-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+  }
+
+  .stories-count {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--line);
+  }
+
+  .story-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    cursor: pointer;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.35s ease;
+  }
+
+  .story-card:hover { background: var(--warm); }
+  .story-card:hover::after { width: 100%; }
+
+  .story-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .story-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  .story-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .story-excerpt {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .story-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+  }
+
+  .story-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,20,16,0.75);
+    z-index: 1000;
+    padding: 2rem;
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.25s ease;
+  }
+
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+
+  .modal {
+    background: var(--cream);
+    max-width: 680px;
+    width: 100%;
+    padding: 3.5rem;
+    margin: auto;
+    position: relative;
+    animation: slideUp 0.3s ease both;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--muted);
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--accent); }
+
+  .modal-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .modal-body {
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: #3a3028;
+    white-space: pre-line;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 7rem 5rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .contact p {
+    opacity: 0.65;
+    font-size: 0.95rem;
+    max-width: 40ch;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .contact-value {
+    font-size: 1rem;
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(245,240,232,0.2);
+    padding-bottom: 2px;
+    width: fit-content;
+    transition: border-color 0.2s, opacity 0.2s;
+  }
+
+  .contact-value:hover { border-color: var(--accent); opacity: 0.8; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-text { padding: 4rem 2rem; }
+    .about { grid-template-columns: 1fr; gap: 1.5rem; padding: 4rem 2rem; }
+    .stories { padding: 4rem 2rem; }
+    .stories-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .modal { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Elvis Maina</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Wordsmith · Storyteller · Sweetheart</p>
+    <h1 class="hero-name">Elvis<br/><em>Maina.</em></h1>
+    <p class="hero-desc">Transforming ideas to paper — conceptualizing a narrative on young adulthood, one honest story at a time.</p>
+    <a href="#stories" class="hero-cta">Read the stories →</a>
+  </div>
+  <div class="hero-visual">
+    <p class="hero-quote">"The mind is a significant tool that we can channel to grasp ideas and thus, spread information and tell stories."</p>
+    <span class="hero-deco">Nairobi · Missouri · Everywhere</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label reveal">About</div>
+  <div class="about-body reveal">
+    <h2>A storyteller chasing the honest truth.</h2>
+    <p>Elvis is passionate about building effective teams and leveraging design ideas into well-constructed thoughts. He currently transforms ideas to paper in an attempt to conceptualize a narrative on young adulthood.</p>
+    <p>Originally from Kenya, he studied in Missouri where he developed a grasp on the modern physical aspects of design. He loves books, music, and wine — also dogs (and occasionally bad jokes).</p>
+    <div class="tags">
+      <span class="tag">Love × Design</span>
+      <span class="tag">Design × Mental Health</span>
+      <span class="tag">Impact for Growth</span>
+      <span class="tag">Building Compatible Teams</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="stories-header reveal">
+    <h2>My Stories.</h2>
+    <span class="stories-count">09 pieces</span>
+  </div>
+  <div class="stories-grid" id="storiesGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <h2>Let's talk about everything.</h2>
+    <p>Elvis is always available for side collaborations and talks worldwide. Design, books, wine — anything goes.</p>
+  </div>
+  <div class="contact-links reveal">
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <a href="mailto:clivemaina58@gmail.com" class="contact-value">clivemaina58@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Instagram</span>
+      <a href="https://instagram.com/cliveelvisz" target="_blank" class="contact-value">@cliveelvisz</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Phone</span>
+      <a href="tel:573-000-2833" class="contact-value">573-xxx-2833</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Elvis Maina</span>
+  <span>Wordsmith · Kenya × Missouri</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <p class="modal-num" id="modalNum"></p>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-type" id="modalType"></p>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  const stories = [
+    {
+      num: "01",
+      title: "The Negro Artist and the Holy Mountain",
+      type: "Fiction",
+      excerpt: "He took a better look at the man he almost hit. Not a man, but a shroom.",
+      body: `He took a better look at the man he almost hit. Not a man, but a shroom. The figure staggered, hands outstretched, and approached the driver's side. It pressed its naked body against the window. He could see the delicate snowflake tracery of white rhizome fibers under its skin. The shroom's eyes glinted clear and blue. Its slack mouth drooled.
+
+The creature broke away, leaving a moist trail across the car. Its eyes turned skyward and fixed on a power pole draped with broken electrical lines and wild Jasmine. It moved to the pole, driven by bizarre alien imperative, cast a final look over its shoulder — almost as if it were still a person — and climbed. The shroom reached the top of the pole and checked its grip, tightening and loosening its limbs. A mockingbird, unaware of the danger, harried the creature. The shroom shuddered, going through the terminal phase of its design.`
+    },
+    {
+      num: "02",
+      title: "An Abstract Premeditation",
+      type: "Non-Fiction",
+      excerpt: "I begin to meet with my mother on call every other week after the summer after the pandemic.",
+      body: `I begin to meet with my mother on call every other week after the summer after the pandemic and we decide to talk about anything and everything. As we speak, my intention is to learn more about her and that eventually, she can learn more about me....................
+
+Each time after these conversations that I have had with my mother, I think it is necessary that I do hear the stories of her ambitions, joys as well as trials in her life as the listening saves me from thinking that my own shortcomings are too big to overcome, that I should as well celebrate each small victory in my life.`
+    },
+    {
+      num: "03",
+      title: "Upbringing",
+      type: "Non-Fiction",
+      excerpt: "I am home again. There's a little bit of everything in here.",
+      body: `I am home again. There's a little bit of everything in here. Boxes full of newspaper bits and torn magazines, photos and correspondence, cables and pieces of old tech, half-filled notebooks and dried up pens, hair combs and the hair from the combs, grade reports and exam papers — the family's history contained in bits and pieces in several of these boxes sprayed throughout the house.
+
+This house that I grew up in feels like a tiny house although is in fact much grander than my tiny apartment. It has succumbed to dust that has settled upon dust to form a crust on the corners and crevices. Not much has changed. Rather everything has aged — frozen five, ten, fifteen years from a past that whence appeared. Nothing is new, and I dislike this feeling of how old things seem. A past that isn't talked about on a regular basis. Mementos of my growing up in this family flood into focus. But now, I am surrounded by siblings who are worlds apart from my immediate experience — having moved into their own houses as I explore this museum of my past.`
+    },
+    {
+      num: "04",
+      title: "To Give a Sense of Well-Being",
+      type: "Non-Fiction",
+      excerpt: "How much of my motivations are a reflection of my desire for a sense of accomplishment?",
+      body: `How much of my motivations are a reflection of my desire for a sense of accomplishment? My mother has spent her years living and being in the way she knows best — a life that cannot become mine no matter how much I try. I am me and she is her.
+
+The qualities that I value seem to be at odds with who I am seeing her to be. Yet, just like her, I have started this slow accumulation of things, memories, notes, experiences that have years to fully mature and someday overflow into a cluttered house that I will one day call home.
+
+This aversion to home seems to come from a misunderstanding of the kind of person my mother is — a collector of memories fueled by the refusal to simply let things fade away into the mercy of the brain's short memory. She insists on taking pictures, lets things bloom to an old age, keeps a record of things she has acquired since she can remember. These are the simple patterns whence every aspect of life flows from.`
+    },
+    {
+      num: "05",
+      title: "Organizing Codespaces for Automation Tools",
+      type: "Technical",
+      excerpt: "A standard way to organize a codebase across different projects.",
+      body: `Over the past couple of months, shuffling between different projects, and also work, I found it particularly useful to have some standard way to organize a codebase — even if each of the projects differed in some way or another. This little guide is what I come back to whenever I'm scaffolding a new project.
+
+Husky
+Husky is used to make our commits more cool and powerful to help development easier. In this guide, husky will be used to format both the files (source code) and commits themselves before they are executed.
+
+Prettier and ESLint
+If we would like to have our commits automatically format our code on every commit — to ensure that the codebase follows a specified standard, defined in the prettierrc file — then this is a handy tool to have.`
+    },
+    {
+      num: "06",
+      title: "Developing a Code for RSLinx When Pushing an Algorithm for FANUC Robots",
+      type: "Technical",
+      excerpt: "Where do I go from here? I have such experiences that have shaped my becoming.",
+      body: `Where do I go from here? I have such experiences that have shaped my becoming — an external process that feeds from those before me and into the lives of those who might find such paths compelling.
+
+Defining a point using KAREL:
+
+; Define Variables
+;Point 1
+POINT P1= [1000, 500, 200, 0, 90, 0]
+;Point 2
+Point P2= [1000, 500, 400, 0, 90, 0]
+;Move to Point 1
+END`
+    },
+    {
+      num: "07",
+      title: "Tomorrow",
+      type: "Essay",
+      excerpt: "Many forces coalesced, in thunderous fashion to bear fruit in what conspired.",
+      body: `Many forces coalesced, in thunderous fashion to bear fruit in what conspired. Some in the name of fitting in that I gave into. Others, such as seeking a comfort and pleasure that seems ever more fleeting. Fear of the future, not trusting in what I know to be true. I looked away, consciously.
+
+How many times can I do this before my heart grows cold and hard? I don't know. I'm afraid. Not everything can be fixed. Because something broke that can never heal without the scars. In this world that hails the imperfect sheep, I face head-on, my imperfections. At moments where I can transcend, I can't help but ogle at one who flies towards the sun without skipping a beat.`
+    },
+    {
+      num: "08",
+      title: "You Can Find Me Amongst the Moving Fields",
+      type: "Essay",
+      excerpt: "From being a little buzzed from a drink, drained from the longest fall season...",
+      body: `From being a little buzzed from a drink, drained from the longest fall season, restless from still giving up on deciding on a movie to watch and still wanting to do something to fill the time, fatigued mentally and from a week of reconnecting with friends I hadn't seen in a while — I feel like a cauldron mellowing with various emotions, feelings, realities.
+
+I wonder — in my alone time, how can I be so whole yet so needing of the networks and relationships that surround me. Perhaps it was living in a noisy house with a sibling, or always having some presence around me throughout boarding school.
+
+Yet, I cannot shake the feeling that when lines too straight they go straight to the blinding sun. In other words — we, I meander, my callouses grow, slip on the stairs occasionally, what used to taste horrid now has a comfort to it. We learn to love what we disliked with such venom and continue to reinvent ourselves.`
+    },
+    {
+      num: "09",
+      title: "From Iwate",
+      type: "Fiction",
+      excerpt: "She avoids conflict, and smiles, and does what she is asked to do.",
+      body: `She avoids conflict, and smiles, and does what she is asked to do. She finds a niche and hides in it. She does not question authority or put her own ideas forward, and does not complain when mistreated. She strives for invisibility, like a fish in the center of a swarming school.
+
+The sun is setting above the overpass by the time you reach the end of Western Avenue. You plant a foot on the sidewalk and stare down the road that winds back to your house. The awkward, surprising realness of first dates. Now would be a good time to wake up from this dream. I think I've slept too long and my head hurts from too much wine. I need water.
+
+Where can we find things that seem to not want to be found? With limited space, how will I know what to bring on this journey? What lies are worth believing? Just a single Amen can save a soul, under which pressures I will blow.`
+    }
+  ];
+
+  // Render cards
+  const grid = document.getElementById('storiesGrid');
+  stories.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'story-card';
+    card.innerHTML = `
+      <p class="story-num">${s.num}</p>
+      <h3 class="story-title">${s.title}</h3>
+      <p class="story-type">${s.type}</p>
+      <p class="story-excerpt">${s.excerpt}</p>
+      <button class="story-btn" data-id="${s.num}">Read piece →</button>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Modal logic
+  const overlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+
+  document.getElementById('storiesGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.story-btn');
+    if (!btn) return;
+    const story = stories.find(s => s.num === btn.dataset.id);
+    if (!story) return;
+    document.getElementById('modalNum').textContent = story.num;
+    document.getElementById('modalTitle').textContent = story.title;
+    document.getElementById('modalType').textContent = story.type;
+    document.getElementById('modalBody').textContent = story.body;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  const closeModal = () => {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  modalClose.addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
